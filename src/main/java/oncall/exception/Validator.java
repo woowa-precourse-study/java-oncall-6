@@ -35,5 +35,26 @@ public class Validator {
         }
     }
 
+    public static void validateNickNames(List<String> names) {
+        for (String name : names) {
+            if (name.length() > 5) {
+                throw new IllegalArgumentException(ErrorMessage.NAME_LENGTH_LIMIT_EXCEEDED.getMessage());
+            }
+        }
+    }
+
+    public static void validateUniqueNickname(List<String> names) {
+        HashSet<String> uniqueNames = new HashSet<>(names);
+        if (uniqueNames.size() != names.size()) {
+            throw new IllegalArgumentException(ErrorMessage.NOT_UNIQUE_NICKNAME.getMessage());
+        }
+    }
+
+    public static void validateWorkersInRange(List<String> names) {
+        if (names.size() < 5 || names.size() > 35) {
+            throw new IllegalArgumentException(ErrorMessage.WORKERS_NOT_IN_RANGE.getMessage());
+        }
+    }
+
 
 }

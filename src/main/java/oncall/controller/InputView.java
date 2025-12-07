@@ -20,6 +20,17 @@ public class InputView {
         return date;
     }
 
+    List<String> readWeekDayOrder() {
+        System.out.println(REQUEST_WEEKDAY_WORK_ORDER);
+        String input = Console.readLine();
+        Validator.validateNotEmpty(input);
+        List<String> weekDayOrders = List.of(input.split(","));
+        Validator.validateNickNames(weekDayOrders);
+        Validator.validateUniqueNickname(weekDayOrders);
+        Validator.validateWorkersInRange(weekDayOrders);
+        return weekDayOrders;
+    }
+
     void printErrorMessage(String message) {
         System.out.println(message);
     }

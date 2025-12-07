@@ -1,6 +1,7 @@
 package oncall.controller;
 
 import oncall.exception.ErrorMessage;
+import oncall.exception.Validator;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -38,6 +39,18 @@ public class OncallController {
             return;
         }
 
+        List<String> holidayOrders = getHolidayOrder(weekdayOrders);
+        count = 1;
+        while ((holidayOrders.isEmpty() || weekdayOrders.isEmpty()) && count <= 10) {
+            weekdayOrders = getWeekDayOrder();
+            holidayOrders = getHolidayOrder(weekdayOrders);
+            count++;
+        }
+
+        if ((holidayOrders.isEmpty() || weekdayOrders.isEmpty())) {
+            inputView.printErrorMessage(ErrorMessage.INPUT_LIMIT_EXCEEDED.getMessage());
+            return;
+        }
 
     }
 
@@ -60,5 +73,17 @@ public class OncallController {
         }
         return weekDayOrders;
     }
+
+    public List<String> getHolidayOrder(List<String> weekdayOrders) {
+        List<String> holidayOrders = new ArrayList<>();
+        try {
+            holidayOrders = inputView.readHolidayOrder();
+            Validator.validateWorkersSame(weekdayOrders, holidayOrders);
+        } catch (NoSuchElementException | IllegalArgumentException e) {
+            inputView.printErrorMessage(ErrorMessage.INVLAID_DATE_FORMAT.getMessage());
+        }
+        return holidayOrders;
+    }
+
 
 }

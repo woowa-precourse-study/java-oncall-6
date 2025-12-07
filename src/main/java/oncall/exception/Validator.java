@@ -56,5 +56,14 @@ public class Validator {
         }
     }
 
+    public static void validateWorkersSame(List<String> weekdayNames, List<String> holidayNames) {
+        HashSet<String> uniqueWeekDayNames = new HashSet<>(weekdayNames);
+        HashSet<String> uniqueHolidayNames = new HashSet<>(holidayNames);
+
+        if (!uniqueWeekDayNames.equals(uniqueHolidayNames)) {
+            throw new IllegalArgumentException(ErrorMessage.WORKERS_NOT_IN_RANGE.getMessage());
+        }
+    }
+
 
 }

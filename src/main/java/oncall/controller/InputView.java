@@ -31,6 +31,17 @@ public class InputView {
         return weekDayOrders;
     }
 
+    List<String> readHolidayOrder() {
+        System.out.println(REQUEST_HOLIDAY_WORK_ORDER);
+        String input = Console.readLine();
+        Validator.validateNotEmpty(input);
+        List<String> holidayOrders = List.of(input.split(","));
+        Validator.validateNickNames(holidayOrders);
+        Validator.validateUniqueNickname(holidayOrders);
+        Validator.validateWorkersInRange(holidayOrders);
+        return holidayOrders;
+    }
+
     void printErrorMessage(String message) {
         System.out.println(message);
     }

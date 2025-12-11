@@ -25,9 +25,9 @@ public class InputView {
         String input = Console.readLine();
         Validator.validateNotEmpty(input);
         List<String> weekDayOrders = List.of(input.split(","));
-        Validator.validateNickNames(weekDayOrders);
-        Validator.validateUniqueNickname(weekDayOrders);
-        Validator.validateWorkersInRange(weekDayOrders);
+//        Validator.validateNickNames(weekDayOrders);
+//        Validator.validateUniqueNickname(weekDayOrders);
+//        Validator.validateWorkersInRange(weekDayOrders);
         return weekDayOrders;
     }
 
@@ -36,9 +36,9 @@ public class InputView {
         String input = Console.readLine();
         Validator.validateNotEmpty(input);
         List<String> holidayOrders = List.of(input.split(","));
-        Validator.validateNickNames(holidayOrders);
-        Validator.validateUniqueNickname(holidayOrders);
-        Validator.validateWorkersInRange(holidayOrders);
+//        Validator.validateNickNames(holidayOrders);
+//        Validator.validateUniqueNickname(holidayOrders);
+//        Validator.validateWorkersInRange(holidayOrders);
         return holidayOrders;
     }
 

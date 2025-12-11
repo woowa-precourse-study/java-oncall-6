@@ -11,8 +11,7 @@ public enum ErrorMessage {
     NAME_LENGTH_LIMIT_EXCEEDED("5글자 이하의 닉네임이어야한다."),
     NOT_UNIQUE_NICKNAME("중복된 이름이 나올 수 없다."),
     WORKERS_NOT_IN_RANGE("근무자 수는 5명 이상 35명 이하이다."),
-    ;
-
+    INVALID_ENUM("해당 enum 값이 존재하지 않습니다.");
     private final String message;
     private static final String prefix_message = "[ERROR] ";
 

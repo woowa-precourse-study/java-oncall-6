@@ -1,88 +1,65 @@
 package oncall.controller;
 
+import oncall.domain.Order;
 import oncall.exception.ErrorMessage;
-import oncall.exception.Validator;
+import oncall.service.OncallResponseDto;
+import oncall.service.OncallService;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.NoSuchElementException;
 
 public class OncallController {
     private final InputView inputView;
+    private final OncallService oncallService;
 
-    public OncallController() {
+    public OncallController(OncallService oncallService) {
         this.inputView = new InputView();
+        this.oncallService = oncallService;
     }
 
     public void startOncall() {
-        List<String> date = getDate();
-        int count = 1;
-        while (date.isEmpty() && count <= 10) {
-            date = getDate();
-            count++;
-        }
-
-        if (date.isEmpty()) {
+        List<String> date = getValidateDate();
+        if (date == null) {
             inputView.printErrorMessage(ErrorMessage.INPUT_LIMIT_EXCEEDED.getMessage());
             return;
         }
 
-        List<String> weekdayOrders = getWeekDayOrder();
-        count = 1;
-        while (weekdayOrders.isEmpty() && count <= 10) {
-            weekdayOrders = getWeekDayOrder();
-            count++;
-        }
-
-        if (weekdayOrders.isEmpty()) {
+        List<Order> orders = getValidateOrder();
+        if (orders == null) {
             inputView.printErrorMessage(ErrorMessage.INPUT_LIMIT_EXCEEDED.getMessage());
             return;
         }
-
-        List<String> holidayOrders = getHolidayOrder(weekdayOrders);
-        count = 1;
-        while ((holidayOrders.isEmpty() || weekdayOrders.isEmpty()) && count <= 10) {
-            weekdayOrders = getWeekDayOrder();
-            holidayOrders = getHolidayOrder(weekdayOrders);
-            count++;
-        }
-
-        if ((holidayOrders.isEmpty() || weekdayOrders.isEmpty())) {
-            inputView.printErrorMessage(ErrorMessage.INPUT_LIMIT_EXCEEDED.getMessage());
-            return;
-        }
-
+        OncallResponseDto.Orders response = oncallService.doAssignment(date, orders.get(0), orders.get(1));
+        OutputView.printOrder(response);
     }
 
-    public List<String> getDate() {
-        List<String> date = new ArrayList<>();
-        try {
-            date = inputView.readDate();
-        } catch (NoSuchElementException | IllegalArgumentException e) {
-            inputView.printErrorMessage(ErrorMessage.INVLAID_DATE_FORMAT.getMessage());
+    public List<String> getValidateDate() {
+        int count = 0;
+        while (count <= 10) {
+            try {
+                return inputView.readDate();
+            } catch (NoSuchElementException | IllegalArgumentException e) {
+                inputView.printErrorMessage(ErrorMessage.INVLAID_DATE_FORMAT.getMessage());
+                count++;
+            }
         }
-        return date;
+        return null;
     }
 
-    public List<String> getWeekDayOrder() {
-        List<String> weekDayOrders = new ArrayList<>();
-        try {
-            weekDayOrders = inputView.readWeekDayOrder();
-        } catch (NoSuchElementException | IllegalArgumentException e) {
-            inputView.printErrorMessage(ErrorMessage.INVLAID_DATE_FORMAT.getMessage());
+    public List<Order> getValidateOrder() {
+        int count = 0;
+        while (count <= 10) {
+            try {
+                Order weekdayOrders = oncallService.getOrders(inputView.readWeekDayOrder());
+                Order holidayOrders = oncallService.getOrders(inputView.readHolidayOrder());
+                weekdayOrders.validateWorkersSame(holidayOrders);
+                return List.of(weekdayOrders, holidayOrders);
+            } catch (NoSuchElementException | IllegalArgumentException e) {
+                inputView.printErrorMessage(ErrorMessage.INVLAID_DATE_FORMAT.getMessage());
+                count++;
+            }
         }
-        return weekDayOrders;
-    }
-
-    public List<String> getHolidayOrder(List<String> weekdayOrders) {
-        List<String> holidayOrders = new ArrayList<>();
-        try {
-            holidayOrders = inputView.readHolidayOrder();
-            Validator.validateWorkersSame(weekdayOrders, holidayOrders);
-        } catch (NoSuchElementException | IllegalArgumentException e) {
-            inputView.printErrorMessage(ErrorMessage.INVLAID_DATE_FORMAT.getMessage());
-        }
-        return holidayOrders;
+        return null;
     }
 
 

@@ -2,12 +2,7 @@ package oncall.domain;
 
 import oncall.exception.ErrorMessage;
 
-public class Nickname {
-    private final String name;
-
-    public Nickname(String name) {
-        this.name = name;
-    }
+public record Nickname(String name) {
 
     public static Nickname of(String name) {
         validateNickName(name);
@@ -18,5 +13,9 @@ public class Nickname {
         if (name.length() > 5) {
             throw new IllegalArgumentException(ErrorMessage.NAME_LENGTH_LIMIT_EXCEEDED.getMessage());
         }
+    }
+
+    public String getName() {
+        return name;
     }
 }

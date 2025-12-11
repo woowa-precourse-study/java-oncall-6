@@ -5,10 +5,10 @@ import oncall.exception.ErrorMessage;
 import java.util.*;
 
 public class Order {
-    private final Deque<Nickname> nameOrder;
+    private final List<Nickname> nameOrder;
 
     public Order(List<Nickname> nameOrder) {
-        this.nameOrder = new LinkedList<>(nameOrder);
+        this.nameOrder = nameOrder;
     }
 
     public static Order of(List<String> orders) {
@@ -45,5 +45,10 @@ public class Order {
             throw new IllegalArgumentException(ErrorMessage.WORKERS_NOT_IN_RANGE.getMessage());
         }
     }
+
+    public Deque<Nickname> getNameOrder() {
+        return new LinkedList<>(nameOrder);
+    }
+
 
 }

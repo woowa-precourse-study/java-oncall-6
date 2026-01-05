@@ -15,6 +15,14 @@ public class Company {
         // TODO : 평일과 휴일 총 근무자는 서로 같아야합니다.
     }
 
+    public WorkerGroup getWeekday() {
+        return weekday;
+    }
+
+    public WorkerGroup getHoliday() {
+        return holiday;
+    }
+
 
 
 }

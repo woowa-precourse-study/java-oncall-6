@@ -1,11 +1,9 @@
 package oncall.domain;
 
-import java.time.DayOfWeek;
-
 public class Policy {
 
     public static boolean isHoliday(DayOfWeek dayOfWeek, Calendar calendar, int date){
-        if (dayOfWeek == DayOfWeek.SATURDAY || dayOfWeek == DayOfWeek.SUNDAY){
+        if (dayOfWeek == DayOfWeek.SAT|| dayOfWeek == DayOfWeek.SUN){
             return true;
         }
 
@@ -13,6 +11,10 @@ public class Policy {
             return true;
         }
         return false;
+    }
+
+    public static boolean canWork(String prev,String now){
+        return (!prev.equals(now));
     }
 
 

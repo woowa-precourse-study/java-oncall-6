@@ -22,6 +22,8 @@ public class Controller {
 
     public void run() {
         dto.MonthAndDayofWeek monthAndDayofWeek= getMonthAndDayOfWeek();
+        Calendar calendar=monthAndDayofWeek.calendar();
+        DayOfWeek dayOfWeek=monthAndDayofWeek.dayOfWeek();
 
         Company company = doRetry(() ->
                 {
@@ -31,6 +33,19 @@ public class Controller {
                 },
                 "[ERROR] 유효하지 않은 입력입니다. 다시 입력해 주세요."
         );
+
+        Schedules schedules=new Schedules();
+        int month = calendar.getMonth();
+        for (int i=1; i<calendar.getLastDate(); i++){
+            if (Policy.isHoliday(dayOfWeek, calendar, i)){
+                Worker worker=company.getWeekday().assignWorker(schedules.getLastAssignedWorker());
+                schedules.add(new Schedule(month,calendar.getLastDate(),dayOfWeek.getKorName(),worker.getName(),true));
+                continue;
+            }
+            Worker worker=company.getHoliday().assignWorker(schedules.getLastAssignedWorker());
+            schedules.add(new Schedule(month,calendar.getLastDate(),dayOfWeek.getKorName(),worker.getName(),true));
+        }
+
 
 
 

@@ -34,6 +34,14 @@ public enum Calendar {
         throw new IllegalArgumentException("해당 월이 존재하지 않습니다.");
     }
 
+    public int getLastDate() {
+        return lastDate;
+    }
+
+    public int getMonth() {
+        return month;
+    }
+
     public boolean isHoliday(int date){
         return holidays.contains(date);
     }

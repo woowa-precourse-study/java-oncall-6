@@ -3,7 +3,7 @@ package oncall.domain;
 import java.util.*;
 
 public class WorkerGroup {
-    private final List<Worker> workers = new ArrayList<>();
+    private final Deque<Worker> workers = new LinkedList<>();;
 
     public void add(Worker worker){
         workers.add(worker);
@@ -22,8 +22,18 @@ public class WorkerGroup {
         }
     }
 
-    public void assignWorker(){
+    public Worker assignWorker(String name){
+        Worker worker=workers.pollFirst();
+        if (Policy.canWork(name,worker.getName())){
+            workers.add(worker);
+            return worker;
+        }
+        Worker worker2=workers.pollFirst();
+        workers.addFirst(worker);
+        workers.add(worker2);
+        return worker2;
 
     }
+
 
 }

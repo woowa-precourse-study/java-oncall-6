@@ -1,7 +1,5 @@
 package oncall.domain;
 
-import java.time.LocalDate;
-
 public class Company {
     private final WorkerGroup weekday;
     private final WorkerGroup holiday;
@@ -11,7 +9,7 @@ public class Company {
         this.holiday = holiday;
     }
 
-    public void validateWorkers(){
+    public void validateWorkers() {
         // TODO : 평일과 휴일 총 근무자는 서로 같아야합니다.
     }
 
@@ -22,7 +20,6 @@ public class Company {
     public WorkerGroup getHoliday() {
         return holiday;
     }
-
 
 
 }

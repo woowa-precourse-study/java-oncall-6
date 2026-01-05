@@ -1,10 +1,7 @@
 package oncall.utils;
 
-import java.time.DayOfWeek;
 import java.util.Arrays;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
 public class Parser {
     public static List<String> splitBy(String input, String symbols) {

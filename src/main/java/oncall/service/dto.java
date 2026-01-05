@@ -5,5 +5,8 @@ import oncall.domain.DayOfWeek;
 
 
 public class dto {
-    public record MonthAndDayofWeek(Calendar calendar, DayOfWeek dayOfWeek){};
+    public record MonthAndDayofWeek(Calendar calendar, DayOfWeek dayOfWeek) {
+    }
+
+    ;
 }

@@ -10,8 +10,8 @@ public class Worker {
         this.name = name;
     }
 
-    private void validateNameLength(String name){
-        if (name.isBlank() || name.length()>5){
+    private void validateNameLength(String name) {
+        if (name.isBlank() || name.length() > 5) {
             throw new IllegalArgumentException("[ERROR] 닉네임은 최대 5자까지 가능합니다.");
         }
     }

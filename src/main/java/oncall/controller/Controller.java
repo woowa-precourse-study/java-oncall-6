@@ -48,25 +48,14 @@ public class Controller {
                 dayOfWeek=dayOfWeek.getNext();
                 continue;
             }
-            dayOfWeek=dayOfWeek.getNext();
-            Worker worker=company.getHoliday().assignWorker(schedules.getLastAssignedWorker());
+            Worker worker=company.getWeekday().assignWorker(schedules.getLastAssignedWorker());
             schedules.add(new Schedule(month,i,dayOfWeek.getKorName(),worker.getName(),false));
+            dayOfWeek=dayOfWeek.getNext();
         }
 
         OutputView.printResult(schedules.getSchedules());
 
     }
-
-//    private dto.MonthAndDayofWeek getMonthAndDayOfWeek() {
-//        return doRetry(() -> {
-//            List<String> inputs = inputView.readMessage();
-//            Validator.validateParsedSize(inputs,2);
-//            Calendar calendar=Calendar.of(Integer.parseInt(inputs.get(0)));
-//            DayOfWeek dayOfWeek= DayOfWeek.of(inputs.get(1));
-//            Validator.validateDayOfWeek(inputs.get(0));
-//            return new dto.MonthAndDayofWeek(calendar,dayOfWeek);
-//        },"[ERROR] 유효하지 않은 입력 값입니다. 다시 입력해 주세요.");
-//    }
 
     public WorkerGroup getWeekDay() {
         WorkerGroup workerGroup=new WorkerGroup();

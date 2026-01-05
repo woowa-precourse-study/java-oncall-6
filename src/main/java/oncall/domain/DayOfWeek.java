@@ -1,12 +1,14 @@
 package oncall.domain;
 
 public enum DayOfWeek {
-    MON("월"), TUE("화"), WED("수"), THU("목"), FRI("금"), SAT("토"), SUN("일");
+    MON("월",1), TUE("화",2), WED("수",3), THU("목",4), FRI("금",5), SAT("토",6), SUN("일",7);
 
     private final String korName;
+    private final int number;
 
-    DayOfWeek(String korName) {
+    DayOfWeek(String korName,int number) {
         this.korName = korName;
+        this.number = number;
     }
 
     public static DayOfWeek of(String name) {
@@ -21,4 +23,9 @@ public enum DayOfWeek {
     public String getKorName() {
         return korName;
     }
+
+    public DayOfWeek getNext(){
+        return DayOfWeek.values()[this.number%7];
+    }
+
 }

@@ -41,7 +41,7 @@ public class Controller {
 
         Schedules schedules=new Schedules();
         int month = calendar.getMonth();
-        for (int i=1; i<calendar.getLastDate(); i++){
+        for (int i=1; i<=calendar.getLastDate(); i++){
             if (Policy.isHoliday(dayOfWeek, calendar, i)){
                 Worker worker=company.getHoliday().assignWorker(schedules.getLastAssignedWorker());
                 schedules.add(new Schedule(month,i,dayOfWeek.getKorName(),worker.getName(),true));

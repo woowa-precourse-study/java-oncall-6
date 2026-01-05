@@ -25,6 +25,15 @@ public enum Calendar {
         this.holidays = holidays;
     }
 
+    public static Calendar of(int i){
+        for (Calendar calendar:Calendar.values()){
+            if (calendar.month==i){
+                return calendar;
+            }
+        }
+        throw new IllegalArgumentException("해당 월이 존재하지 않습니다.");
+    }
+
     public boolean isHoliday(int date){
         return holidays.contains(date);
     }

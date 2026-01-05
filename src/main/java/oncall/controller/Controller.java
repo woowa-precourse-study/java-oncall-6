@@ -1,10 +1,10 @@
 package oncall.controller;
 
-import oncall.domain.Calendar;
-import oncall.domain.DayOfWeek;
+import oncall.domain.*;
 import oncall.exception.Validator;
 import oncall.service.Service;
 import oncall.service.dto;
+import oncall.utils.Parser;
 
 import java.util.List;
 import java.util.Locale;
@@ -21,14 +21,25 @@ public class Controller {
     }
 
     public void run() {
-        dto.MonthAndDayofWeek monthAndDayofWeek= readMonthAndDayOfWeek();
+        dto.MonthAndDayofWeek monthAndDayofWeek= getMonthAndDayOfWeek();
+
+        Company company = doRetry(() ->
+                {
+                    WorkerGroup weekDay=getWeekDay();
+                    WorkerGroup holiday=getHoliDay();
+                    return new Company(weekDay,holiday);
+                },
+                "[ERROR] 유효하지 않은 입력입니다. 다시 입력해 주세요."
+        );
+
+
 
 
 
 
     }
 
-    private dto.MonthAndDayofWeek readMonthAndDayOfWeek() {
+    private dto.MonthAndDayofWeek getMonthAndDayOfWeek() {
         return doRetry(() -> {
             List<String> inputs = inputView.readMessage();
             Validator.validateParsedSize(inputs,2);
@@ -38,6 +49,29 @@ public class Controller {
             return new dto.MonthAndDayofWeek(calendar,dayOfWeek);
         },"[ERROR] 유효하지 않은 입력 값입니다. 다시 입력해 주세요.");
     }
+
+    public WorkerGroup getWeekDay() {
+        WorkerGroup workerGroup=new WorkerGroup();
+        List<String> names = inputView.readWeekdayWorker();
+        for (String name:names){
+            workerGroup.add(new Worker(name));
+        }
+        workerGroup.validateWorkers();
+        workerGroup.validateNameIsUnique();
+        return workerGroup;
+    }
+
+    public WorkerGroup getHoliDay() {
+        WorkerGroup workerGroup=new WorkerGroup();
+        List<String> names = inputView.readHolidayWorker();
+        for (String name:names){
+            workerGroup.add(new Worker(name));
+        }
+        workerGroup.validateWorkers();
+        workerGroup.validateNameIsUnique();
+        return workerGroup;
+    }
+
 
     private <T> T doRetry(Supplier<T> action, String errorMessage) {
         int retry = 0;

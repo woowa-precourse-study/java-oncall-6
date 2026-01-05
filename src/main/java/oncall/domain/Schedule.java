@@ -1,4 +1,4 @@
 package oncall.domain;
 
-public record Schedule(int month, int date, String dayOfWeek, String name, boolean isHoliday) {
+public record Schedule(int date, String dayOfWeek, String name, boolean isHoliday) {
 }

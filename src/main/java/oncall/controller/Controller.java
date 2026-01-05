@@ -3,6 +3,7 @@ package oncall.controller;
 import oncall.domain.*;
 import oncall.exception.Validator;
 import oncall.service.Service;
+import oncall.service.dto;
 import oncall.service.dto.MonthAndDayofWeek;
 
 import java.util.List;
@@ -40,8 +41,8 @@ public class Controller {
                 "[ERROR] 유효하지 않은 입력입니다. 다시 입력해 주세요."
         );
 
-        Schedules schedules = service.getSchedules(calendar, dayOfWeek, company);
-        OutputView.printResult(schedules.getSchedules());
+        dto.ScheduleResult schedules = service.getSchedules(calendar, dayOfWeek, company);
+        OutputView.printResult(schedules);
 
     }
 

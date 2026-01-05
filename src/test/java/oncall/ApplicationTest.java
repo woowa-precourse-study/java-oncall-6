@@ -4,7 +4,14 @@ import static camp.nextstep.edu.missionutils.test.Assertions.assertSimpleTest;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import camp.nextstep.edu.missionutils.test.NsTest;
+import oncall.domain.Calendar;
+import oncall.domain.Company;
+import oncall.domain.DayOfWeek;
+import oncall.domain.WorkerGroup;
+import oncall.service.Service;
 import org.junit.jupiter.api.Test;
+
+import java.util.List;
 
 class ApplicationTest extends NsTest {
 
@@ -70,6 +77,21 @@ class ApplicationTest extends NsTest {
                     "4월 30일 일 폴로"
             );
         });
+    }
+
+    @Test
+    void 근무_배정_기능_테스트(){
+        Service service=new Service();
+        Calendar calendar = Calendar.of(2);
+        DayOfWeek dayOfWeek = DayOfWeek.of("월");
+        List names=List.of("오션","로이스","애쉬","푸만능","우가","아이크","첵스","로지");
+        WorkerGroup weekDay=service.getWorkerGroup(names);
+        WorkerGroup holiday=service.getWorkerGroup(names);
+        Company company=new Company(weekDay, holiday);
+
+        service.getSchedules(calendar,dayOfWeek,company);
+
+
     }
 
     @Override

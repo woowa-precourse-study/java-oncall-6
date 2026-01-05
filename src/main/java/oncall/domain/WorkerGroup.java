@@ -5,14 +5,13 @@ import java.util.*;
 public class WorkerGroup {
     private final List<Worker> workers = new ArrayList<>();
     private Deque<Worker> copys = new LinkedList<>();
-    private final int idx = 0;
 
     public void add(Worker worker) {
         workers.add(worker);
     }
 
     public void validateWorkers() {
-        if (workers.size() < 5 || workers.size() < 35) {
+        if (workers.size() < 5 || workers.size() > 35) {
             throw new IllegalArgumentException("[ERROR] 근무자는 최소 5명 이상 35명 이하여야합니다.");
         }
     }
@@ -30,7 +29,7 @@ public class WorkerGroup {
         }
 
         Worker worker = copys.pollFirst();
-        if (Policy.canWork(name, worker.getName())) {
+        if (!name.equals(worker.getName())) {
             return worker;
         }
         Worker worker2 = copys.pollFirst();

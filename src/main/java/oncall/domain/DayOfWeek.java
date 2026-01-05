@@ -24,6 +24,10 @@ public enum DayOfWeek {
         return korName;
     }
 
+    public boolean isWeekend(){
+        return this == SAT || this == DayOfWeek.SUN;
+    }
+
     public DayOfWeek getNext() {
         return DayOfWeek.values()[this.number % 7];
     }

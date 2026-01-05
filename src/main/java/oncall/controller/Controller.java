@@ -3,7 +3,7 @@ package oncall.controller;
 import oncall.domain.*;
 import oncall.exception.Validator;
 import oncall.service.Service;
-import oncall.service.dto;
+import oncall.service.dto.MonthAndDayofWeek;
 
 import java.util.List;
 import java.util.function.Supplier;
@@ -19,66 +19,43 @@ public class Controller {
     }
 
     public void run() {
-        dto.MonthAndDayofWeek monthAndDayofWeek = doRetry(() -> {
+        MonthAndDayofWeek monthAndDayofWeek = doRetry(() ->
+        {
             List<String> inputs = inputView.readMessage();
-            Validator.validateParsedSize(inputs,2);
-            Calendar calendar=Calendar.of(Integer.parseInt(inputs.get(0)));
-            DayOfWeek dayOfWeek= DayOfWeek.of(inputs.get(1));
-            return new dto.MonthAndDayofWeek(calendar,dayOfWeek);
-        },"[ERROR] 유효하지 않은 입력 값입니다. 다시 입력해 주세요.");
+            Validator.validateParsedSize(inputs, 2);
+            Calendar calendar = Calendar.of(Integer.parseInt(inputs.get(0)));
+            DayOfWeek dayOfWeek = DayOfWeek.of(inputs.get(1));
+            return new MonthAndDayofWeek(calendar, dayOfWeek);
+        }, "[ERROR] 유효하지 않은 입력 값입니다. 다시 입력해 주세요.");
 
-        Calendar calendar=monthAndDayofWeek.calendar();
-        DayOfWeek dayOfWeek=monthAndDayofWeek.dayOfWeek();
+        Calendar calendar = monthAndDayofWeek.calendar();
+        DayOfWeek dayOfWeek = monthAndDayofWeek.dayOfWeek();
 
         Company company = doRetry(() ->
                 {
-                    WorkerGroup weekDay=getWeekDay();
-                    WorkerGroup holiday=getHoliDay();
-                    return new Company(weekDay,holiday);
+                    WorkerGroup weekDay = getWeekDay();
+                    WorkerGroup holiday = getHoliDay();
+                    return new Company(weekDay, holiday);
                 },
                 "[ERROR] 유효하지 않은 입력입니다. 다시 입력해 주세요."
         );
 
-        Schedules schedules=new Schedules();
-        int month = calendar.getMonth();
-        for (int i=1; i<=calendar.getLastDate(); i++){
-            if (Policy.isHoliday(dayOfWeek, calendar, i)){
-                Worker worker=company.getHoliday().assignWorker(schedules.getLastAssignedWorker());
-                schedules.add(new Schedule(month,i,dayOfWeek.getKorName(),worker.getName(),true));
-                dayOfWeek=dayOfWeek.getNext();
-                continue;
-            }
-            Worker worker=company.getWeekday().assignWorker(schedules.getLastAssignedWorker());
-            schedules.add(new Schedule(month,i,dayOfWeek.getKorName(),worker.getName(),false));
-            dayOfWeek=dayOfWeek.getNext();
-        }
-
+        Schedules schedules = service.getSchedules(calendar, dayOfWeek, company);
         OutputView.printResult(schedules.getSchedules());
 
     }
 
     public WorkerGroup getWeekDay() {
-        WorkerGroup workerGroup=new WorkerGroup();
         List<String> names = inputView.readWeekdayWorker();
-        for (String name:names){
-            workerGroup.add(new Worker(name));
-        }
-        workerGroup.validateWorkers();
-        workerGroup.validateNameIsUnique();
+        WorkerGroup workerGroup = service.getWorkerGroup(names);
         return workerGroup;
     }
 
     public WorkerGroup getHoliDay() {
-        WorkerGroup workerGroup=new WorkerGroup();
         List<String> names = inputView.readHolidayWorker();
-        for (String name:names){
-            workerGroup.add(new Worker(name));
-        }
-        workerGroup.validateWorkers();
-        workerGroup.validateNameIsUnique();
+        WorkerGroup workerGroup = service.getWorkerGroup(names);
         return workerGroup;
     }
-
 
     private <T> T doRetry(Supplier<T> action, String errorMessage) {
         int retry = 0;

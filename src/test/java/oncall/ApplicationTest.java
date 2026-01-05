@@ -4,11 +4,9 @@ import static camp.nextstep.edu.missionutils.test.Assertions.assertSimpleTest;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import camp.nextstep.edu.missionutils.test.NsTest;
-import oncall.domain.Calendar;
-import oncall.domain.Company;
-import oncall.domain.DayOfWeek;
-import oncall.domain.WorkerGroup;
+import oncall.domain.*;
 import oncall.service.Service;
+import oncall.service.dto;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
@@ -84,15 +82,43 @@ class ApplicationTest extends NsTest {
         Service service=new Service();
         Calendar calendar = Calendar.of(2);
         DayOfWeek dayOfWeek = DayOfWeek.of("월");
+
         List names=List.of("오션","로이스","애쉬","푸만능","우가","아이크","첵스","로지");
         WorkerGroup weekDay=service.getWorkerGroup(names);
         WorkerGroup holiday=service.getWorkerGroup(names);
         Company company=new Company(weekDay, holiday);
 
-        service.getSchedules(calendar,dayOfWeek,company);
+        dto.ScheduleResult result =
+                service.getSchedules(calendar, dayOfWeek, company);
 
-
+        assertThat(result.schedules().size()).isEqualTo(28);
     }
+
+    @Test
+    void 연속_근무자가_배정되지_않는다() {
+        WorkerGroup group = new WorkerGroup();
+        group.add(new Worker("A"));
+        group.add(new Worker("B"));
+        group.add(new Worker("C"));
+        group.add(new Worker("D"));
+        group.add(new Worker("E"));
+        group.validateWorkers();
+        group.validateNameIsUnique();
+
+        Company company = new Company(group, group);
+
+        Calendar calendar = Calendar.of(1);
+        DayOfWeek day = DayOfWeek.of("월");
+
+        company.assginWorker(calendar, day, 1);
+        company.assginWorker(calendar, day.getNext(), 2);
+
+        List<Schedule> schedules = company.getSchedules();
+
+        assertThat(schedules.get(0).name())
+                .isNotEqualTo(schedules.get(1).name());
+    }
+
 
     @Override
     protected void runMain() {
